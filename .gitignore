@@ -1,7 +1,13 @@
+# Entorno
 .env
-/.env
-/instance/
 .venv/
+venv/
+
+# Base de datos local
+*.db
 instance/
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
