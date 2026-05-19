@@ -1,3 +1,7 @@
 .env
 /.env
 /instance/
+.venv/
+instance/
+__pycache__/
+*.pyc
