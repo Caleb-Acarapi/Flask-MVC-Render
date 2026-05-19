@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Médicos | EDIT{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Actualizar Médico</h1>
+<form action="{{ url_for('medico.edit', id=medico.id_medico) }}" method="POST" class="max-w-lg space-y-4">
+    <div>
+        <label class="block text-sm text-gray-400 mb-1">Nombre *</label>
+        <input type="text" name="nombre" value="{{ medico.nombre }}" required class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-600">
+    </div>
+    <div>
+        <label class="block text-sm text-gray-400 mb-1">Especialidad *</label>
+        <input type="text" name="especialidad" value="{{ medico.especialidad }}" required class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-600">
+    </div>
+    <div>
+        <label class="block text-sm text-gray-400 mb-1">Teléfono *</label>
+        <input type="text" name="telefono" value="{{ medico.telefono }}" required class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-600">
+    </div>
+    <div>
+        <label class="block text-sm text-gray-400 mb-1">Correo *</label>
+        <input type="email" name="correo" value="{{ medico.correo }}" required class="w-full px-3 py-2 rounded bg-gray-800 border border-gray-600">
+    </div>
+    <button type="submit" class="px-4 py-2 rounded bg-sky-600 hover:bg-sky-500">Actualizar</button>
+    <a href="{{ url_for('medico.index') }}" class="px-4 py-2 rounded bg-gray-700 hover:bg-gray-600 ml-2">Cancelar</a>
+</form>
+{% endblock %}

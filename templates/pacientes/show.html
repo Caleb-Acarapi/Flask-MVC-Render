@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ paciente.nombre }} | Clínica{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">{{ paciente.nombre }}</h1>
+<dl class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mb-6 max-w-xl">
+    <dt class="text-gray-400">Edad</dt><dd>{{ paciente.edad }}</dd>
+    <dt class="text-gray-400">Dirección</dt><dd>{{ paciente.direccion }}</dd>
+    <dt class="text-gray-400">Teléfono</dt><dd>{{ paciente.telefono }}</dd>
+</dl>
+
+<h2 class="text-lg font-semibold mb-3">Consultas asociadas</h2>
+{% if consultas %}
+<div class="overflow-x-auto rounded-lg border border-gray-700">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800 text-gray-400">
+            <tr>
+                <th class="px-4 py-2 text-left">Fecha</th>
+                <th class="px-4 py-2 text-left">Médico</th>
+                <th class="px-4 py-2 text-left">Diagnóstico</th>
+                <th class="px-4 py-2 text-left">Tratamiento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in consultas %}
+            <tr class="border-t border-gray-700">
+                <td class="px-4 py-2">{{ c.fecha }}</td>
+                <td class="px-4 py-2">{{ c.medico.nombre }}</td>
+                <td class="px-4 py-2">{{ c.diagnostico }}</td>
+                <td class="px-4 py-2">{{ c.tratamiento }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-gray-400">Sin consultas registradas.</p>
+{% endif %}
+
+<div class="mt-4 space-x-2">
+    <a href="{{ url_for('paciente.index') }}" class="px-4 py-2 rounded bg-gray-700 hover:bg-gray-600 text-sm">Volver</a>
+    <a href="{{ url_for('paciente.edit', id=paciente.id_paciente) }}" class="px-4 py-2 rounded bg-yellow-700 hover:bg-yellow-600 text-sm">Editar</a>
+</div>
+{% endblock %}

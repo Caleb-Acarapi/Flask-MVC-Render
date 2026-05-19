@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Clínica{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    {% if session.get('user_id') %}
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ url_for('home') }}" class="font-semibold text-sky-400">Clínica MVC</a>
+            <ul class="flex flex-wrap gap-4 text-sm">
+                <li><a href="{{ url_for('medico.index') }}" class="hover:text-sky-400">Médicos</a></li>
+                <li><a href="{{ url_for('paciente.index') }}" class="hover:text-sky-400">Pacientes</a></li>
+                <li><a href="{{ url_for('consulta.index') }}" class="hover:text-sky-400">Consultas</a></li>
+            </ul>
+            <div class="flex items-center gap-3 text-sm">
+                <span class="text-gray-400">{{ session.username }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600">Salir</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="mb-3 px-4 py-2 rounded text-sm
+                    {% if category == 'success' %}bg-green-900 text-green-200
+                    {% elif category == 'error' %}bg-red-900 text-red-200
+                    {% elif category == 'info' %}bg-blue-900 text-blue-200
+                    {% else %}bg-yellow-900 text-yellow-200{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

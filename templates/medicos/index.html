@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Médicos | Clínica{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Lista de Médicos</h1>
+    <a href="{{ url_for('medico.create') }}" class="px-4 py-2 rounded bg-green-700 hover:bg-green-600 text-sm">Nuevo</a>
+</div>
+
+{% if medicos %}
+<div class="overflow-x-auto rounded-lg border border-gray-700">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800 text-gray-400">
+            <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Nombre</th>
+                <th class="px-4 py-2 text-left">Especialidad</th>
+                <th class="px-4 py-2 text-left">Teléfono</th>
+                <th class="px-4 py-2 text-left">Correo</th>
+                <th class="px-4 py-2 text-left">Consultas</th>
+                <th class="px-4 py-2 text-left">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in medicos %}
+            <tr class="border-t border-gray-700 hover:bg-gray-800">
+                <td class="px-4 py-2">{{ item.id_medico }}</td>
+                <td class="px-4 py-2">{{ item.nombre }}</td>
+                <td class="px-4 py-2">{{ item.especialidad }}</td>
+                <td class="px-4 py-2">{{ item.telefono }}</td>
+                <td class="px-4 py-2">{{ item.correo }}</td>
+                <td class="px-4 py-2">{{ item.consultas|length }}</td>
+                <td class="px-4 py-2 space-x-2">
+                    <a href="{{ url_for('medico.edit', id=item.id_medico) }}" class="text-yellow-400 hover:underline">Editar</a>
+                    <a href="{{ url_for('medico.delete', id=item.id_medico) }}" class="text-red-400 hover:underline"
+                        onclick="return confirm('¿Eliminar este médico?');">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-gray-400">No hay médicos registrados.</p>
+{% endif %}
+{% endblock %}

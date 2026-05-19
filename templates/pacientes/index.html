@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Pacientes | Clínica{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+    <h1 class="text-2xl font-bold">Lista de Pacientes</h1>
+    <a href="{{ url_for('paciente.create') }}" class="px-4 py-2 rounded bg-green-700 hover:bg-green-600 text-sm">Nuevo</a>
+</div>
+
+{% if pacientes %}
+<div class="overflow-x-auto rounded-lg border border-gray-700">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-800 text-gray-400">
+            <tr>
+                <th class="px-4 py-2 text-left">ID</th>
+                <th class="px-4 py-2 text-left">Nombre</th>
+                <th class="px-4 py-2 text-left">Edad</th>
+                <th class="px-4 py-2 text-left">Dirección</th>
+                <th class="px-4 py-2 text-left">Teléfono</th>
+                <th class="px-4 py-2 text-left">Consultas</th>
+                <th class="px-4 py-2 text-left">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in pacientes %}
+            <tr class="border-t border-gray-700 hover:bg-gray-800">
+                <td class="px-4 py-2">{{ item.id_paciente }}</td>
+                <td class="px-4 py-2">{{ item.nombre }}</td>
+                <td class="px-4 py-2">{{ item.edad }}</td>
+                <td class="px-4 py-2">{{ item.direccion }}</td>
+                <td class="px-4 py-2">{{ item.telefono }}</td>
+                <td class="px-4 py-2">{{ item.consultas|length }}</td>
+                <td class="px-4 py-2 space-x-2">
+                    <a href="{{ url_for('paciente.show', id=item.id_paciente) }}" class="text-sky-400 hover:underline">Ver</a>
+                    <a href="{{ url_for('paciente.edit', id=item.id_paciente) }}" class="text-yellow-400 hover:underline">Editar</a>
+                    <a href="{{ url_for('paciente.delete', id=item.id_paciente) }}" class="text-red-400 hover:underline"
+                        onclick="return confirm('¿Eliminar este paciente?');">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-gray-400">No hay pacientes registrados.</p>
+{% endif %}
+{% endblock %}
